@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code editor | Honore Tuyizere</title>
+<meta name="description" content="How I set up Visual Studio Code with Live Server and made a commit from Source Control.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Honore Tuyizere</a>
+<nav aria-label="Main menu"><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../assignments/week01-git.html">Git and GitHub</a></li><li><a href="../assignments/week01-editor.html" aria-current="page">Code editor</a></li><li><a href="../assignments/week02-website.html">Building this website</a></li><li><a href="../public-speaking.html">Public speaking</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Code editor</h1>
+<p class="lede">Week 1, Task 2. I use Visual Studio Code on macOS.</p>
+
+<h2>The assignment</h2>
+<p>Install a code editor, open my repository in it, use the built-in terminal for Git, install a live preview extension, and make at least one commit from the Source Control panel.</p>
+
+<h2>What I did</h2>
+<h3>1. Install Visual Studio Code</h3>
+<p>I chose Visual Studio Code because it is free, works on Mac, has a built-in terminal and Git support, and has the Live Server extension.</p>
+<div class="todo">Add the download link and the steps you took to install it (for example, download from code.visualstudio.com and drag it into Applications).</div>
+
+<h3>2. Open my repository folder</h3>
+<p>In VS Code I used File, then Open Folder, and chose <code>Honore334.github.io</code>. The Explorer then listed my files.</p>
+
+<h3>3. Use the built-in terminal</h3>
+<p>I opened it with Terminal, then New Terminal. The prompt ends with the folder name, so I know I am in the right place.</p>
+<pre><code>pwd
+git status
+git log --oneline</code></pre>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/editor-terminal.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/editor-terminal.png" alt="VS Code built-in terminal showing git log --oneline with two commits"&gt;&lt;figcaption&gt;Git commands in the editor's terminal.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>4. Install Live Server</h3>
+<p>I opened the Extensions panel with <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>, searched for <strong>Live Server</strong> by Ritwick Dey, and clicked Install. It refreshes the browser every time I save, so I see changes right away. I start it with <strong>Go Live</strong> in the bottom bar, and it opens at <code>127.0.0.1:5500</code>.</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/live-server.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/live-server.png" alt="VS Code extensions panel showing Live Server installed"&gt;&lt;figcaption&gt;Live Server extension installed.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>5. Commit from the Source Control panel</h3>
+<ol>
+<li>Edit <code>index.html</code> and save with <kbd>Command</kbd> + <kbd>S</kbd>.</li>
+<li>Click the Source Control icon in the left bar.</li>
+<li>Click <strong>+</strong> next to each file to stage it.</li>
+<li>Type a message: <code>Add HTML structure and gitignore</code>.</li>
+<li>Click <strong>Commit</strong>, then <strong>Sync Changes</strong> to push.</li>
+</ol>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/source-control-commit.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/source-control-commit.png" alt="VS Code Source Control panel with two staged files ready to commit"&gt;&lt;figcaption&gt;Two files staged in Source Control.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+<p>The terminal then confirmed it:</p>
+<pre><code>2eaa31b (HEAD -&gt; main, origin/main) Add HTML structure and gitignore
+8662235 Add first page</code></pre>
+
+<h3>Workspace</h3>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/workspace.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/workspace.png" alt="VS Code with the website open beside the browser preview"&gt;&lt;figcaption&gt;My workspace with the site open.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h2>Extensions I added and why</h2>
+<ul><li><strong>Live Server:</strong> refreshes the page automatically while I write HTML and CSS.</li></ul>
+
+<h2>Problems and how I solved them</h2>
+<div class="problem"><h3>VS Code had the wrong folder open</h3>
+<p>The status bar showed another project (<code>RetainApp-Backend</code>), and Source Control showed 39 changes.</p>
+<p><strong>Fix:</strong> I used File, Open Folder and chose <code>Honore334.github.io</code>, so Git only saw my website.</p></div>
+<div class="problem"><h3>A saved web page got staged by mistake</h3>
+<p>A saved copy of a web page and its folder of hash-named files had landed inside my site folder and one was staged. They do not belong on my site.</p>
+<p><strong>Fix:</strong> I unstaged it with <code>git restore --staged</code>, moved the files out with <code>mv</code>, and kept only website files in the folder.</p>
+<pre><code>git restore --staged "Installing Git on macOS - Claude.html"
+mv "Installing Git on macOS - Claude.html" "Installing Git on macOS - Claude_files" ~/Documents/</code></pre></div>
+<div class="problem"><h3>Misnamed file and macOS .DS_Store</h3>
+<p>I had created <code>honore tuyizere.html</code> by mistake (a space in the name), and macOS creates a hidden <code>.DS_Store</code> file.</p>
+<p><strong>Fix:</strong> I deleted the file and told Git to ignore <code>.DS_Store</code>.</p>
+<pre><code>rm "honore tuyizere.html"
+echo ".DS_Store" &gt; .gitignore</code></pre></div>
+<div class="problem"><h3>The terminal could not start</h3>
+<p>Error: <em>Starting directory does not exist</em>. I had moved the folder into a UNIPOD folder on my Desktop.</p>
+<p><strong>Fix:</strong> I opened a new terminal inside the folder's new location.</p></div>
+
+<h2>What I learned</h2>
+<div class="todo">Write 3 to 5 sentences in your own words about using an editor, Live Server and Source Control compared with the terminal.</div>
+
+<h2>Files and references</h2>
+<ul><li>Live Server by Ritwick Dey, from the VS Code Marketplace.</li>
+<li>Guidance from Claude, an AI assistant by Anthropic.</li>
+<li class="todo">Add other tutorials you used.</li></ul>
+
+</main>
+<footer>&copy; 2026 Honore Tuyizere. Built by hand with HTML and CSS.</footer>
+</body>
+</html>

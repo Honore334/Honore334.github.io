@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git and GitHub | Honore Tuyizere</title>
+<meta name="description" content="Step-by-step guide to installing Git, creating an SSH key and pushing a repository to GitHub on macOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Honore Tuyizere</a>
+<nav aria-label="Main menu"><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../assignments/week01-git.html" aria-current="page">Git and GitHub</a></li><li><a href="../assignments/week01-editor.html">Code editor</a></li><li><a href="../assignments/week02-website.html">Building this website</a></li><li><a href="../public-speaking.html">Public speaking</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Git and GitHub</h1>
+<p class="lede">Week 1, Task 1. Everything below was done on a MacBook Pro (Intel) running macOS.</p>
+
+<h2>The assignment</h2>
+<p>Create a GitHub account, install Git, set my name and email, create an SSH key and add it to GitHub, create the public repository <code>Honore334.github.io</code>, then clone, add a file, commit and push.</p>
+
+<h2>What I did</h2>
+
+<h3>1. Open Terminal</h3>
+<p>I pressed <kbd>Command</kbd> + <kbd>Space</kbd>, typed <code>Terminal</code> and pressed Return.</p>
+
+<h3>2. Install Git</h3>
+<p>I first tried Homebrew, but it printed <em>Homebrew on macOS is only supported on Apple Silicon processors</em>. My Mac has an Intel processor, so I used the Xcode Command Line Tools instead.</p>
+<pre><code>xcode-select --install</code></pre>
+<p>Terminal answered that the command line tools were already installed. Git comes with them, so I checked the version.</p>
+<pre><code>git --version</code></pre>
+<p>Result: <code>git version 2.39.2 (Apple Git-143)</code>.</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/git-version.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/git-version.png" alt="Terminal showing git version 2.39.2"&gt;&lt;figcaption&gt;Git is installed: git --version.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>3. Create my GitHub account</h3>
+<p>I signed up at github.com with my email. My username is <code>Honore334</code>, so my site address is <code>https://honore334.github.io</code>.</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/github-dashboard.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/github-dashboard.png" alt="GitHub dashboard welcoming Honore334"&gt;&lt;figcaption&gt;My GitHub account after sign-up.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>4. Set my name and email</h3>
+<pre><code>git config --global user.name "TUYIZERE Honore"
+git config --global user.email "tuyizerehono334@gmail.com"
+git config user.name
+git config user.email</code></pre>
+<p>The last two commands print the saved values, so I could check them. Git also showed a warning on my first commit that it had guessed my name from my computer. After I set my real identity, I fixed the commit author with:</p>
+<pre><code>git commit --amend --reset-author --no-edit</code></pre>
+
+<h3>5. Create an SSH key</h3>
+<p>An SSH key lets my Mac prove to GitHub who I am without a password. I made the folder and the key in one command so no prompts could go wrong.</p>
+<pre><code>mkdir -p ~/.ssh
+ssh-keygen -t ed25519 -C "tuyizerehono334@gmail.com" -f ~/.ssh/id_ed25519 -N ""
+ls ~/.ssh</code></pre>
+<p><code>ls</code> showed <code>id_ed25519</code> (private, never share) and <code>id_ed25519.pub</code> (public, safe to share).</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/ssh-keygen.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/ssh-keygen.png" alt="Terminal showing the ssh-keygen output with key fingerprint"&gt;&lt;figcaption&gt;Creating the SSH key.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>6. Add the key to GitHub</h3>
+<pre><code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code></pre>
+<p>This copies the public key to the clipboard. On GitHub I went to Settings, then SSH and GPG keys, then New SSH key. I set the title to <code>MacBook Pro</code>, pasted the key and clicked Add SSH key.</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/github-ssh-settings.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/github-ssh-settings.png" alt="GitHub SSH keys settings page showing the MacBook Pro key"&gt;&lt;figcaption&gt;The SSH key added in GitHub settings.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>7. Test the connection</h3>
+<pre><code>ssh -T git@github.com</code></pre>
+<p>I typed <code>yes</code> when asked to trust github.com. Result: <em>Hi Honore334! You've successfully authenticated, but GitHub does not provide shell access.</em> This is the success message.</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/ssh-test.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/ssh-test.png" alt="Terminal showing the successful ssh -T git@github.com message"&gt;&lt;figcaption&gt;SSH connection to GitHub works.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>8. Create the repository</h3>
+<p>On github.com/new I created a public, empty repository named <code>Honore334.github.io</code>.</p>
+
+<h3>9. Add a file, commit and push</h3>
+<p>The repository was empty, so instead of cloning I created the folder, started Git in it and connected it to GitHub over SSH.</p>
+<pre><code>cd ~/Desktop
+mkdir Honore334.github.io
+cd Honore334.github.io
+git init
+echo "&lt;h1&gt;Hello, I am Honore&lt;/h1&gt;" &gt; index.html
+git add index.html
+git commit -m "Add first page"
+git branch -M main
+git remote add origin git@github.com:Honore334/Honore334.github.io.git
+git push -u origin main
+git log --oneline</code></pre>
+<ul>
+<li><code>git init</code> turns the folder into a Git repository.</li>
+<li><code>git add</code> stages a file for the next commit.</li>
+<li><code>git commit -m</code> saves a snapshot with a message.</li>
+<li><code>git branch -M main</code> names the branch <code>main</code>.</li>
+<li><code>git remote add origin</code> links the folder to the GitHub repository.</li>
+<li><code>git push -u origin main</code> uploads my commits.</li>
+<li><code>git log --oneline</code> lists my commits in short form.</li>
+</ul>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/git-log.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/git-log.png" alt="Terminal showing git log --oneline with commit 8662235 Add first page"&gt;&lt;figcaption&gt;Commit history after my first push.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h3>10. Publish with GitHub Pages</h3>
+<p>In the repository, Settings, then Pages: Source <em>Deploy from a branch</em>, branch <code>main</code>, folder <code>/ (root)</code>, then Save. After a minute the site was live at <code>https://honore334.github.io</code>.</p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/github-pages-settings.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/github-pages-settings.png" alt="GitHub Pages settings showing the site is live at honore334.github.io"&gt;&lt;figcaption&gt;GitHub Pages settings.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h2>Problems and how I solved them</h2>
+
+<div class="problem"><h3>Homebrew would not install</h3>
+<p>Error: <em>Homebrew on macOS is only supported on Apple Silicon processors</em>.</p>
+<p><strong>Fix:</strong> My Mac is Intel. Git already came with the Xcode Command Line Tools, so I did not need Homebrew.</p></div>
+
+<div class="problem"><h3>The git config help page appeared</h3>
+<p>Two commands ran together and Git printed its long help text instead of saving my name.</p>
+<p><strong>Fix:</strong> I cleared the screen with <code>clear</code> and typed each command on its own line, one at a time.</p></div>
+
+<div class="problem"><h3>The SSH key was saved under the wrong name</h3>
+<p>At the prompt <em>Enter file in which to save the key</em>, text got entered, so the key was saved with a long command as its file name, or failed with <em>No such file or directory</em>. Also, <code>~/.ssh</code> did not exist yet.</p>
+<p><strong>Fix:</strong> I deleted the misnamed files with <code>rm</code>, created the folder with <code>mkdir -p ~/.ssh</code>, and made the key in one command using <code>-f</code> (file) and <code>-N ""</code> (empty passphrase) so there were no prompts.</p></div>
+
+<div class="problem"><h3>The wrong text was pasted into GitHub's Key box</h3>
+<p>The Key box contained <code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code> instead of my key, because I had copied that command text after running it, which replaced the clipboard.</p>
+<p><strong>Fix:</strong> I cleared the box, ran <code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code> again, and pasted straight away without copying anything else.</p></div>
+
+<div class="problem"><h3>Commands merged on one line</h3>
+<p>Pasting several commands at once joined them (for example <code>cd ~/Desktopgit clone ...</code>) and Terminal printed <em>cd: too many arguments</em>.</p>
+<p><strong>Fix:</strong> I pasted one command at a time and pressed Return before the next.</p></div>
+
+<div class="problem"><h3>Typing a web address in Terminal</h3>
+<p>I typed <code>https://honore334.github.io</code> in Terminal and got <em>no such file or directory</em>. Web addresses go in the browser.</p></div>
+
+<h2>What I learned</h2>
+<div class="todo">Write 3 to 5 sentences in your own words: what Git does, why SSH is useful, and what you would do differently next time (for example, running one command at a time).</div>
+
+<h2>Files and references</h2>
+<ul>
+<li>My repository: <a href="https://github.com/Honore334/Honore334.github.io">github.com/Honore334/Honore334.github.io</a></li>
+<li>Step-by-step guidance from Claude, an AI assistant by Anthropic, used to explain commands and fix errors.</li>
+<li>GitHub Docs on connecting with SSH: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">docs.github.com</a></li>
+<li class="todo">Add any tutorial, video or person you also learned from (for example the YouTube video "How to Install Git").</li>
+</ul>
+
+</main>
+<footer>&copy; 2026 Honore Tuyizere. Built by hand with HTML and CSS.</footer>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building this website | Honore Tuyizere</title>
+<meta name="description" content="How this portfolio is organised, written in HTML and CSS, and published with GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<a class="brand" href="../index.html">Honore Tuyizere</a>
+<nav aria-label="Main menu"><ul><li><a href="../index.html">Home</a></li><li><a href="../about.html">About</a></li><li><a href="../assignments/week01-git.html">Git and GitHub</a></li><li><a href="../assignments/week01-editor.html">Code editor</a></li><li><a href="../assignments/week02-website.html" aria-current="page">Building this website</a></li><li><a href="../public-speaking.html">Public speaking</a></li></ul></nav>
+</header>
+<main id="main">
+
+<h1>Building this website</h1>
+<p class="lede">Week 1, Task 3. A portfolio written by hand with HTML and CSS.</p>
+
+<h2>The assignment</h2>
+<p>Build a personal documentation site with six pages and one menu, publish it with GitHub Pages, and keep every image under 300 kB.</p>
+
+<h2>What I did</h2>
+<h3>1. Why hand-written HTML and CSS</h3>
+<div class="todo">Write 2 to 3 sentences on why you chose hand-written HTML and CSS (for example: to understand how pages work, full control over the design, nothing to install).</div>
+
+<h3>2. How the site is organised</h3>
+<pre><code>Honore334.github.io/
+├── index.html
+├── about.html
+├── public-speaking.html
+├── style.css
+├── assignments/
+│   ├── week01-git.html
+│   ├── week01-editor.html
+│   └── week02-website.html
+└── images/
+    ├── honore.jpg
+    ├── assignments/
+    └── public-speaking/</code></pre>
+<p>File names are lowercase with hyphens and no spaces. One shared <code>style.css</code> styles every page, and every page has the same menu, so visitors can reach all six pages from anywhere. Pages inside <code>assignments/</code> use <code>../</code> in their links to go up one folder.</p>
+
+<h3>3. How I wrote the first page</h3>
+<p>I started with a minimal HTML page and built up from it.</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Honore Tuyizere&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Hello, I am Honore Tuyizere&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code> tells the browser this is modern HTML.</li>
+<li><code>&lt;head&gt;</code> holds the title and settings; <code>&lt;body&gt;</code> holds what people see.</li>
+<li>The <code>viewport</code> line makes the page work on phones.</li>
+</ul>
+
+<h3>4. The photo</h3>
+<p>I resized my portrait to 900 pixels wide and saved it as a JPEG at 133 kB, under the 300 kB limit, and gave it descriptive alt text.</p>
+
+<h3>5. Publishing</h3>
+<p>GitHub Pages serves the <code>main</code> branch from the repository root. Every time I push, the live site updates after about a minute.</p>
+<pre><code>git add .
+git commit -m "Add portfolio pages and styles"
+git push</code></pre>
+<p>Live address: <a href="https://honore334.github.io">https://honore334.github.io</a></p>
+<div class="todo"><strong>Add screenshot:</strong> save it as <code>images/assignments/website-live.png</code> (under 300 kB), then replace this box with:
+<pre><code>&lt;figure&gt;&lt;img src="../images/assignments/website-live.png" alt="The live portfolio home page open in a browser at honore334.github.io"&gt;&lt;figcaption&gt;The published site.&lt;/figcaption&gt;&lt;/figure&gt;</code></pre></div>
+
+<h2>Problems and how I solved them</h2>
+<div class="problem"><h3>Files that did not belong on the site</h3>
+<p>See the Code editor page: a saved web page and a <code>.DS_Store</code> file ended up in the folder.</p>
+<p><strong>Fix:</strong> I moved the extra files out and added a <code>.gitignore</code>.</p></div>
+<div class="todo">Add any problem you meet while writing the pages (for example a broken link or a missing image) and how you fixed it.</div>
+
+<h2>What I would improve next</h2>
+<div class="todo">Write 2 or 3 ideas (for example: a portfolio of my design and photography work, a better mobile menu).</div>
+
+<h2>Feedback from my teammates</h2>
+<div class="todo">After the group review, write a short paragraph on the feedback you received and what you changed.</div>
+
+<h2>What I learned</h2>
+<div class="todo">Write 3 to 5 sentences in your own words.</div>
+
+<h2>Files and references</h2>
+<ul><li>Fonts: Bricolage Grotesque and Source Serif 4 from Google Fonts.</li>
+<li>Guidance from Claude, an AI assistant by Anthropic, for the page structure and styling.</li>
+<li class="todo">Add any tutorial or template you also used.</li></ul>
+
+</main>
+<footer>&copy; 2026 Honore Tuyizere. Built by hand with HTML and CSS.</footer>
+</body>
+</html>
